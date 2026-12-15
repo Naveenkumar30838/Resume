@@ -19,9 +19,9 @@
       theme: {
         extend: {
           colors: {
-            slateBg: '#09090b',
-            cardBg: 'rgba(17, 17, 20, 0.85)',
-            cardBorder: '#27272a',
+            slateBg: '#0b0f19',
+            cardBg: 'rgba(17, 24, 39, 0.8)',
+            cardBorder: '#1f2937',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -34,48 +34,9 @@
 
   <style>
     :root {
-      --bg-primary: #09090b;
-      --bg-card: rgba(17, 17, 20, 0.85);
-      --border-card: #27272a;
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: #e2e8f0;
-      font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Ambient electric indigo / cyan radial top glow */
-    .ambient-glow {
-      position: fixed;
-      top: -160px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 960px;
-      height: 520px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(99, 102, 241, 0.14) 0%,
-        rgba(34, 211, 238, 0.07) 42%,
-        rgba(9, 9, 11, 0) 75%
-      );
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Subtle dot grid texture */
-    .bg-grid {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-
-    /* Glassmorphic Sticky Navbar */
-    .glass-nav {
-      background: rgba(9, 9, 11, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(39, 39, 42, 0.9);
+      --bg-primary: #0b0f19;
+      --bg-card: rgba(17, 24, 39, 0.8);
+      --border-card: #1f2937;
     }
 
     body {
@@ -176,14 +137,14 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #09090b;
+      background: #0b0f19;
     }
     ::-webkit-scrollbar-thumb {
-      background: #27272a;
+      background: #1f2937;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #3f3f46;
+      background: #374151;
     }
   </style>
 </head>
@@ -197,9 +158,10 @@
   ===================================================================== -->
   <header class="sticky top-0 z-40 glass-nav">
     <nav class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Monogram Brand Logo -->
-      <a href="#top" class="font-mono font-bold text-lg sm:text-xl tracking-tight text-white flex items-center group">
-        <span>NK</span><span class="text-indigo-400 group-hover:text-cyan-400 transition-colors">.</span>
+      <!-- Monospace Brand Wordmark -->
+      <a href="#top" class="font-mono font-semibold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5 group">
+        <span class="text-indigo-400 group-hover:text-cyan-400 transition-colors">&gt;_</span>
+        <span>naveen.dev</span>
       </a>
 
       <!-- Desktop Navigation Links -->
@@ -209,11 +171,11 @@
         <a href="#achievements" class="hover:text-white transition-colors">Achievements</a>
         <a href="#skills" class="hover:text-white transition-colors">Skills</a>
         <a href="#journey" class="hover:text-white transition-colors">Journey</a>
-        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        <a href="#education" class="hover:text-white transition-colors">Education</a>
       </div>
 
       <!-- Mobile Menu Toggle -->
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-zinc-800/80 border border-transparent hover:border-zinc-700 transition-colors">
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition-colors">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -221,13 +183,13 @@
     </nav>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-slateBg/95 px-5 py-4 space-y-2">
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slateBg/95 px-5 py-4 space-y-2">
       <a href="#experience" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Experience</a>
       <a href="#projects" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Projects</a>
       <a href="#achievements" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Achievements</a>
       <a href="#skills" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Skills</a>
       <a href="#journey" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Journey</a>
-      <a href="#contact" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Contact</a>
+      <a href="#education" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Education</a>
     </div>
   </header>
 
@@ -259,13 +221,13 @@
 
         <!-- Concise Bio -->
         <p class="mt-5 text-base text-slate-400 leading-relaxed max-w-2xl">
-          Final-year MCA (AI &amp; IoT) student at NIT Patna building full-stack web platforms, computer vision pipelines, and NLP/LLM systems that scale to real users.
+          MCA (AI &amp; IoT) candidate at NIT Patna building production full-stack web applications, deep learning models, and computer vision pipelines.
         </p>
 
         <!-- Action & Profile Links Bar -->
         <div class="mt-8 flex flex-wrap items-center gap-2.5">
           <!-- LinkedIn -->
-          <a id="link-linkedin" href="https://linkedin.com/in/naveen-kumar-7a4566223" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-cyan-400/50 hover:bg-slate-800/80 transition-all">
+          <a id="link-linkedin" href="https://www.linkedin.com/in/naveen-kumar-7a4566223" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-cyan-400/50 hover:bg-slate-800/80 transition-all">
             <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
             </svg>
@@ -281,7 +243,7 @@
           </a>
 
           <!-- LeetCode (wired to PORTFOLIO_CONFIG) -->
-          <a id="link-leetcode" href="https://leetcode.com/u/naveenkumar30838" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-amber-400/50 hover:bg-zinc-800/80 transition-all">
+          <a id="link-leetcode" href="https://leetcode.com/u/naveenkumar30838" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-amber-400/50 hover:bg-slate-800/80 transition-all">
             <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
               <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.284-1.46-.474-1.653a1.028 1.028 0 0 0-.985.27l-2.396 2.392a3.314 3.314 0 0 1-4.677.043l-4.277-4.193a3.314 3.314 0 0 1-.043-4.677l3.854-4.126 5.406-5.788a1.374 1.374 0 0 0-.048-1.94A1.374 1.374 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
             </svg>
@@ -289,7 +251,7 @@
           </a>
 
           <!-- GeeksforGeeks (Separate button, wired to PORTFOLIO_CONFIG) -->
-          <a id="link-gfg" href="https://www.geeksforgeeks.org/profile/naveenkumar30838" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-emerald-400/50 hover:bg-zinc-800/80 transition-all">
+          <a id="link-gfg" href="https://www.geeksforgeeks.org/profile/naveenkumar30838" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-emerald-400/50 hover:bg-slate-800/80 transition-all">
             <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
             </svg>
@@ -297,7 +259,7 @@
           </a>
 
           <!-- GFG Writer (Separate button specifically for Technical Content Writer profile) -->
-          <a id="link-gfg-writer" href="https://www.geeksforgeeks.org/profile/naveenkumar30838?tab=articles" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-emerald-400/50 hover:bg-zinc-800/80 transition-all">
+          <a id="link-gfg-writer" href="https://www.geeksforgeeks.org/profile/naveenkumar30838?tab=articles" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-emerald-400/50 hover:bg-slate-800/80 transition-all">
             <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
             </svg>
@@ -334,15 +296,7 @@
         <article class="dev-card rounded-2xl p-6 sm:p-7">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
             <div>
-              <h3 class="font-bold text-xl text-white flex flex-wrap items-center gap-1.5">
-                <span>Frontend Developer Intern &mdash;</span>
-                <a id="link-woohl" href="https://www.woohl.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 hover:decoration-cyan-300 underline-offset-4 transition-colors">
-                  <span>Woohl</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                  </svg>
-                </a>
-              </h3>
+              <h3 class="font-bold text-xl text-white">Frontend Developer Intern &mdash; <a href="https://www.woohl.com/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 transition-colors">Woohl &#8599;</a></h3>
               <p class="text-xs font-mono text-slate-400 mt-1">Remote</p>
             </div>
             <span class="self-start font-mono text-xs px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/25">
@@ -352,17 +306,16 @@
 
           <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-indigo-400">
             <li>Built and deployed 3 core e-commerce pages (Product Listing, Cart, and Search) using React.js and Next.js.</li>
-            <li>Integrated REST APIs for dynamic product data and cart state, handling loading and error states cleanly in the UI.</li>
-            <li>Collaborated with the backend team across Node.js, Express, and MongoDB to ship responsive, mobile-friendly features.</li>
+            <li>Integrated REST APIs for dynamic product data and cart functionality, handling loading and error states in the UI.</li>
+            <li>Worked across the stack with Node.js, Express, and MongoDB to ship responsive, mobile-friendly features in collaboration with the backend team.</li>
           </ul>
 
           <div class="mt-5 flex flex-wrap gap-2">
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">React.js</span>
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">Next.js</span>
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">Node.js</span>
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">Express</span>
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">MongoDB</span>
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">REST APIs</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">React.js</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Next.js</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Node.js</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Express</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">MongoDB</span>
           </div>
         </article>
 
@@ -379,15 +332,17 @@
           </div>
 
           <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-cyan-400">
-            <li>Trained and evaluated large language models as a freelance prompt engineer, designing complex multi-step prompts to test reasoning and edge cases.</li>
-            <li>Audited, ranked, and refined model completions to improve instruction-following accuracy, factual grounding, and code/logic quality.</li>
+            <li>Trained and evaluated large language models as a freelance prompt engineer&mdash;designing challenging prompts, auditing model reasoning, and refining responses to improve accuracy and alignment.</li>
+            <li>Evaluated head-to-head model outputs against strict rubrics to uncover reasoning flaws and edge-case failure modes.</li>
+            <li>Curated high-precision feedback and prompt benchmarks across Python, algorithms, and software engineering tasks.</li>
           </ul>
 
           <div class="mt-5 flex flex-wrap gap-2">
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">Prompt Engineering</span>
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">LLM Evaluation</span>
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">RLHF</span>
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-slate-300 border border-zinc-800">Reasoning Audits</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Prompt Engineering</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">LLM Evaluation</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">RLHF</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Model Alignment</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Python</span>
           </div>
         </article>
       </div>
@@ -847,66 +802,18 @@
           <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-indigo-400"></span>
           <div class="dev-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center gap-2.5 mb-2">
-              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Aug 2025 &ndash; Dec 2025 (MCA Sem 3 &mdash; NIT Patna)</span>
-              <h3 class="font-bold text-lg text-white">Full-Stack, ML &amp; Industry Work</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Aug &ndash; Dec 2025 (MCA Sem 3)</span>
+              <h3 class="font-bold text-lg text-white">Backend, ML &amp; Industry Experience</h3>
             </div>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Built Soltic, mentored in GSSOC 2025, started freelance LLM training at Outlier.ai, and joined Woohl as a Frontend Developer Intern in Dec 2025.
+              Focused on backend dev, Python, and ML; launched Soltic with real users, worked on LLM training at Outlier.ai, mentored at GSSOC 2025, and started my internship at Woohl in Dec 2025.
             </p>
             <div class="story-drawer">
               <div>
-                <div class="p-4 rounded-xl bg-zinc-950/90 border border-zinc-800 border-l-2 border-l-amber-400">
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
                   <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
                   <p class="text-sm text-slate-300 leading-relaxed">
-                    Locked back in on backend dev, Python, and ML. Shipped Soltic with real-time users, started freelance prompt engineering at Outlier.ai, and landed my remote internship at Woohl.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 8. Jan – May 2026 (MCA Sem 4) -->
-        <div class="relative">
-          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-cyan-400"></span>
-          <div class="dev-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-center gap-2.5 mb-2">
-              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Jan 2026 &ndash; May 2026 (MCA Sem 4 &mdash; NIT Patna)</span>
-              <h3 class="font-bold text-lg text-white">Deep Learning, Startup Pitch &amp; NPTEL Topper</h3>
-            </div>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Built Emoc on 1M+ rows, completed Woohl internship, pitched startup at IDE Bootcamp (Top 10/50), and earned NPTEL Top 2% (Software Testing) &amp; Top 5% (LLMs).
-            </p>
-            <div class="story-drawer">
-              <div>
-                <div class="p-4 rounded-xl bg-zinc-950/90 border border-zinc-800 border-l-2 border-l-amber-400">
-                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
-                  <p class="text-sm text-slate-300 leading-relaxed">
-                    Went deep into PyTorch &amp; Deep Learning with Emoc, shipped production e-commerce pages at Woohl, pitched our startup idea at the 5-day IDE Bootcamp (Top 10 out of 50), and topped NPTEL certifications.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 9. Jun 2026 – Present (MCA Sem 5 & Beyond) -->
-        <div class="relative">
-          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20"></span>
-          <div class="dev-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-center gap-2.5 mb-2">
-              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Jun 2026 &ndash; Present (MCA Sem 5 &amp; Beyond)</span>
-              <h3 class="font-bold text-lg text-white">Scaling Products &amp; Next Chapter</h3>
-            </div>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Built CriDe (VideoMAE + BiGRU), scaling Soltic for real-time users, building startup initiatives, and seeking Software, Full Stack &amp; AI/ML roles.
-            </p>
-            <div class="story-drawer">
-              <div>
-                <div class="p-4 rounded-xl bg-zinc-950/90 border border-zinc-800 border-l-2 border-l-cyan-400">
-                  <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 mb-1">Behind the Scenes</div>
-                  <p class="text-sm text-slate-300 leading-relaxed">
-                    Reached the final round of Entnt (one of only two from our batch) before they paused hiring, helped friends prep for campus drives, and doubled down on building real-user products and my startup while planning a move to Gurugram for strong internship and engineering opportunities.
+                    Locked back in hard&mdash;shipped Soltic end-to-end, scaled real-world dev skills, and broke into industry work at Outlier.ai and Woohl.
                   </p>
                 </div>
               </div>
@@ -966,25 +873,56 @@
     </section>
 
     <!-- ===================================================================
-         9. CONTACT CALLOUT
+         8. EDUCATION SECTION
     =================================================================== -->
-    <section id="contact" class="py-14 sm:py-16 reveal">
-      <div class="dev-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">Get In Touch</span>
-          <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Let&rsquo;s build something impactful.</h2>
-          <p class="mt-2 text-sm text-slate-400 max-w-lg">
-            Open to Software Engineering, Full Stack, and AI/ML opportunities. Reach out directly via email or connect on LinkedIn &amp; GitHub.
-          </p>
+    <section id="education" class="py-14 sm:py-16 reveal">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Academic Background</span>
+        <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Education</h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- NIT Patna -->
+        <div class="dev-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-lg text-white">National Institute of Technology, Patna</h3>
+            <p class="text-sm text-slate-300 mt-0.5">Master of Computer Applications (MCA), AI &amp; IoT</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:text-right">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">2024 &ndash; 2027</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">CGPA: 8.9</span>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
-          <a id="contact-email-btn" href="mailto:naveenkumar30838a@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-500 text-white text-sm font-semibold hover:bg-indigo-400 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-            </svg>
-            <span>naveenkumar30838a@gmail.com</span>
-          </a>
+        <!-- IGU Rewari -->
+        <div class="dev-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-lg text-white">Indira Gandhi University, Rewari</h3>
+            <p class="text-sm text-slate-300 mt-0.5">Bachelor of Science</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:text-right">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">2021 &ndash; 2024</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">62.7%</span>
+          </div>
+        </div>
+
+        <!-- Schooling -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="dev-card rounded-2xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-semibold text-sm sm:text-base text-white">Senior Secondary (CBSE)</h3>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">2019 &ndash; 2021</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">92.2%</span>
+          </div>
+
+          <div class="dev-card rounded-2xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-semibold text-sm sm:text-base text-white">Secondary (BSEH)</h3>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">2017 &ndash; 2019</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">92.4%</span>
+          </div>
         </div>
       </div>
     </section>
@@ -992,9 +930,9 @@
   </main>
 
   <!-- =====================================================================
-       10. COMPACT FOOTER + SUBTLE BOTTOM ARCHIVE BAR
+       9. COMPACT FOOTER + SUBTLE BOTTOM ARCHIVE BAR
   ===================================================================== -->
-  <footer class="relative z-10 border-t border-zinc-800/80 mt-6">
+  <footer class="relative z-10 border-t border-slate-800/80 mt-10">
     <div class="max-w-5xl mx-auto px-5 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3">
       <p class="text-xs font-mono text-slate-500">
         &copy; 2026 Naveen Kumar &bull; Built for GitHub Pages
@@ -1005,12 +943,12 @@
     </div>
 
     <!-- Subtle Full-Width Bottom Horizontal Bar Redirecting to Previous Portfolio (v1) -->
-    <div class="w-full border-t border-zinc-800/70 bg-zinc-950/70">
+    <div class="w-full border-t border-slate-800/70 bg-slate-950/70">
       <div class="max-w-5xl mx-auto px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
         <span class="text-xs text-slate-500">
-          Want to see where my CSS &amp; frontend journey started?
+          Looking for my earlier CSS &amp; UI showcase?
         </span>
-        <a id="link-old-portfolio" href="https://naveenkumar30838.github.io/Resume/oldIndex.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800 text-xs font-mono text-slate-300 hover:text-cyan-300 hover:border-cyan-500/40 transition-all">
+        <a id="link-old-portfolio" href="https://naveenkumar30838.github.io/Resume/oldIndex.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs font-mono text-slate-300 hover:text-cyan-300 hover:border-cyan-500/40 transition-all">
           <span>Visit Previous Portfolio (v1) &#8599;</span>
         </a>
       </div>
