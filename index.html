@@ -1,267 +1,1232 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth dark">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naveen's Resume</title>
-   <link rel="stylesheet" href="indexstyle.css">
-   <link rel="stylesheet" href="indexmediaQueries.css">
-    <link rel="shortcut icon" href="favicon.ico">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveen Kumar — Software Engineer &amp; Data Scientist</title>
+  <meta name="description" content="Portfolio of Naveen Kumar — Software Engineer & Data Scientist, MCA (AI & IoT) at NIT Patna. Open to Software, Full Stack & AI/ML Roles." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slateBg: '#0b0f19',
+            cardBg: 'rgba(17, 24, 39, 0.8)',
+            cardBorder: '#1f2937',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: rgba(17, 24, 39, 0.8);
+      --border-card: #1f2937;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient electric indigo / cyan radial top glow */
+    .ambient-glow {
+      position: fixed;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 960px;
+      height: 520px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(99, 102, 241, 0.14) 0%,
+        rgba(34, 211, 238, 0.07) 42%,
+        rgba(11, 15, 25, 0) 75%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle dot grid texture */
+    .bg-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Glassmorphic Sticky Navbar */
+    .glass-nav {
+      background: rgba(11, 15, 25, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    /* Glassmorphic Developer Card */
+    .dev-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-card);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dev-card:hover {
+      border-color: rgba(99, 102, 241, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -14px rgba(99, 102, 241, 0.18);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth accordion for Unfiltered Story drawers */
+    .story-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease, margin-top 0.32s ease;
+    }
+    .story-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.875rem;
+    }
+    .story-drawer > div {
+      overflow: hidden;
+    }
+
+    /* Shake animation for invalid passcode */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+  </style>
 </head>
+<body class="bg-slateBg text-slate-200 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 relative bg-grid">
 
-<body id="body"  >
-    <!-- oncontextmenu="retu rn false;"  -->
-    <div class="top-container">
-    <div class="banner">
-        <p> <a href="https://www.linkedin.com/in/naveen-kumar-7a4566223/">Don't forget to connect with me on linked in</a>  🎉</p>
-    </div>
-    <nav class="topnav flex">
-        <div class="topnavouterdiv flex">
-             <div class="topnav_div_img topnav_div .topnav_content.active" colspan="2"><img id="naveenphoto" src="images/profile-pic (2).png" alt="naveen kumar's image "> </div>
-             <div class="topnav_content flex" id="topnav_content">
-                <div class="topnav_div" ><a class="topnav_div_a" href="#">Home</a> </div>
-             <div class="topnav_div" ><a class="topnav_div_a" href="#projects">Project</a></div>
-             <div class="topnav_div" ><a class="topnav_div_a" href="Spotify/index.html">Music Player</a></div>
-             <div class="topnav_div" ><a class="topnav_div_a" href="#footer">connect</a></div>
-             <div class="topnav_div " ><a class="topnav_div_a" href="car/">Latest Project</a></div>
-             <div class="topnav_div pointer" id="yellow_mode_button"><a class="topnav_div_a" > <abbr title="High contrast / yellow "><i class="fa-regular fa-eye"></i></abbr></a></div>
-             <div class="topnav_div pointer" id="dark_mode_button"><a class="topnav_div_a" > <abbr title="Dark/light"><i class="fa-solid fa-circle-half-stroke"></i></abbr></a></div>
+  <!-- Ambient Top Glow -->
+  <div class="ambient-glow" aria-hidden="true"></div>
 
-            
-             </div>
-             <div class="topnav_div " ><a id="hamburger" class="hamburger"><i class="fa-solid fa-bars"></i></a></div>
-             
-           
-            
-    </div>
+  <!-- =====================================================================
+       1. STICKY TOP NAVIGATION BAR
+  ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <nav class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Monospace Brand Wordmark -->
+      <a href="#top" class="font-mono font-semibold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5 group">
+        <span class="text-indigo-400 group-hover:text-cyan-400 transition-colors">&gt;_</span>
+        <span>Naveen Kumar</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#achievements" class="hover:text-white transition-colors">Achievements</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#journey" class="hover:text-white transition-colors">Journey</a>
+        <a href="#education" class="hover:text-white transition-colors">Education</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
     </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slateBg/95 px-5 py-4 space-y-2">
+      <a href="#experience" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Experience</a>
+      <a href="#projects" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Projects</a>
+      <a href="#achievements" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Achievements</a>
+      <a href="#skills" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Skills</a>
+      <a href="#journey" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Journey</a>
+      <a href="#education" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Education</a>
     </div>
+  </header>
 
-    <!-- header starts -->
-    <header class="header container flex">
-        <div class="header-content">
-        <h1 >Hi , There I'm NAVEEN <span>KUMAR </span></h1>
-         <h2>Software Developer</h2>
-    </div>
-    <div class="header-image pointer">
-            <img id="header_image_img" src="images/Naveen_1.jpg" alt="">
-        </div>
-       </header>
+  <main id="top" class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6">
 
-    <!-- header ends -->
-
-    <!-- main starts -->
-
-    <main>
-            <div class="about backgound-design container" id="#About">
-                <h2> <i class="fa-solid fa-user"></i> About <span>Me</span></h2>
-                <div class="about-container flex">
-                    <div class="about-image header-image">
-                        <img src="images/profile-pic (2).png" alt="">
-                    </div>
-                
-                <div class="about-content">
-                    <p> <h3>Hi! 👋 </h3>
-                    My Name is Naveen Kumar, and I am a Student of Indira Gandhi University in Rewari, Haryana, India. I'm currently in my final year of a three-year bachelor's degree program.</p>
-                    <br>
-                    <br>
-                    <p> 
-                        Over the past year, I've been exploring various <a href="#skills">technologies </a></a>, including frontend development with HTML, CSS, JavaScript, and React. I've even had the opportunity to work on some exciting <a href="#projects">projects</a>. Presently, I'm sharpening my skills in Data Structures and Algorithms (DSA) using Java.
-                     </p>   
-                    <p><h3></h3> Looking ahead, my goal for next year is to enroll in an MCA (Master of Computer Applications) course, and I'm actively preparing for it. 📚💻"</p>
-                    <p>Current Update: I am enrolled in MCA at NIT PATNA , i cleared NIMCET'24 with AIR 618.</p>    
-                </div>
-                  
-
-                </div>
-            </div>
-          <section >
-          <div class="skills container" id="skills">
-               <h2> <i class="fa-solid fa-laptop-code"></i> Skills & Abilities </h2>
-               <div class="flex">
-                   <div>Java </div>
-                   <div>DSA </div>
-                   <div>Html</div>
-                   <div>Css</div>
-                   <div>React</div>
-                   <div>JavaScript</div>
-                   <div>Git and Github</div>
-                   <div>Video editing</div>
-                  
-               </div>
-             </div>      
-           </section>
-           <section id="projects" class="projects flex">
-            <div><h2>Projects</h2></div>
-            <div class="projects_outrdiv flex">
-                <div class="project_innerdiv" id="project_innerdiv" >
-                    <div class="project_innerdiv_content" id="project_innerdiv_content">
-                        <h4>Usability Hub Clone</h4>
-                       <div class="project_innerdiv_content_para_button flex"> <p>Here is a clone of usability hub named website.It designed when i was learning about media queries</p>
-                       <button> <a class="projects_link" href="https://naveenkumar30838.github.io/Resume/11.full_website/index.html"><p>Visit Site</p></a></button>
-                       <button> <a class="projects_link" href="https://github.com/Naveenkumar30838/Resume/blob/6c584f932c363e5bb168ccda6d17f0b3602b8c8d/11.full_website/index.html"><p>View Code</p></a></button>
-                       </div>
-                    </div>
-                </div>
-               
-                <div class="project_innerdiv" id="project_innerdiv_2" >
-                    <div class="project_innerdiv_content" id="project_innerdiv_content_2">
-                        <h4>Amazon clone</h4>
-                       <div class="project_innerdiv_content_para_button flex"> <p>Here is clone of Amazon.com Designed by me for learning purpose </p>
-                       <button> <a class="projects_link" href="https://naveenkumar30838.github.io/Resume/Amazon.co/index.html"><p>Visit Site</p></a></button>
-                       <button> <a class="projects_link" href="https://github.com/Naveenkumar30838/Resume/tree/6c584f932c363e5bb168ccda6d17f0b3602b8c8d/Amazon.co"><p>View Code</p></a></button>
-                       </div>
-                    </div>
-                </div>
-                <div class="project_innerdiv" id="project_innerdiv_3" >
-                    <div class="project_innerdiv_content" id="project_innerdiv_content_3">
-                        <h4>Resume Project</h4>
-                       <div class="project_innerdiv_content_para_button flex"> <p>This is the project which you  are watching  live i.e My resume project  , I created it Just for You  </p>
-                       <button> <a class="projects_link" href="#"><p>Visit Site</p></a></button>
-                       <button> <a class="projects_link" href="https://github.com/Naveenkumar30838/Resume/blob/6c584f932c363e5bb168ccda6d17f0b3602b8c8d/index.html"><p>View Code</p></a></button>
-                       </div>
-                    </div>
-                </div>
-            </div>
-         </section>
-    
-</div>
- <!-- here is a pop aside section  -->
- <aside>
-    <div class="popup" id="popup-button">
-      
-        <i class="fa-solid fa-circle-xmark " id="cross-button"></i>
-
-        <div class="popup-box flex">
-            <p>We value Your privacy But this site use cookies to give you a better experience, Accept cookies to proceed ....</p>
-            <div class="cookie-container flex">
-                <div class="cookies-button"><a href="HomeAnime/homeAnime.html">Accept All</a></div>
-                <div class="cookies-button"><a href="HomeAnime/homeAnime.html">Neccessory only</a></div>
-            </div>
+    <!-- ===================================================================
+         2. HERO SECTION
+    =================================================================== -->
+    <section class="pt-16 pb-14 sm:pt-24 sm:pb-20">
+      <div class="max-w-3xl">
+        <!-- Availability Pill Badge -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs font-mono text-emerald-300 mb-6 shadow-sm shadow-emerald-500/10">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span>Open to Software, Full Stack &amp; AI/ML Roles</span>
         </div>
 
-        
-    </div>
-</aside>
-<!-- here is a draft's section -->
-<div class="draft">
-    <div class="draft-header">
-        <h2>See Also</h2>
-    </div>
-    <!-- examples header ends here -->
-    <div class="draft-content flex ">
-        <a class="draft-card" href="animation/index.html"><p >Check out this Animation page</p></a>
-        <a class="draft-card" href="https://naveenkumar30838.github.io/Resume/MyPortfolio/index.html"><p>Another Project Using Css Grid Propepy</p></a>
-        <a class="draft-card" href="./sign&logIn/Signindex.html"><p>Click here to see a Sign Up Screen</p></a>
-        <a class="draft-card" href="https://naveenkumar30838.github.io/Resume/galleryindex.html"><p> Click to Check out images Gallery</p></a>
-    </div>
-</div>
+        <!-- Name -->
+        <h1 class="font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight text-white leading-[1.08]">
+          Naveen Kumar
+        </h1>
 
-</main>
-<!-- main ends Here😂😁😁😀😀 -->
-<!-- here is a contact info aside -->
-    <aside>
-        <div class="contactusbox">
-            <a href="mailto: naveenkumar30838a@gmail.com"><p>Connect with me ...</p></a>
-        </div>
-        <aside  class="connectaside2">
-            <a href="mailto: naveenkumar30838a@gmail.com" >
-                <img src="images/downloadtelk.jpeg"  class="asidecontactimg"  alt="naveenkumar_image">
+        <!-- Role Subtitle (Immediately below name) -->
+        <p class="mt-3 text-lg sm:text-xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-slate-200">
+          Software Engineer &bull; Data Scientist
+        </p>
+
+        <!-- Concise Bio -->
+        <p class="mt-5 text-base text-slate-400 leading-relaxed max-w-2xl">
+          MCA (AI &amp; IoT) candidate at NIT Patna building production full-stack web applications, deep learning models, and computer vision pipelines.
+        </p>
+
+        <!-- Action & Profile Links Bar -->
+        <div class="mt-8 flex flex-wrap items-center gap-2.5">
+          <!-- LinkedIn -->
+          <a id="link-linkedin" href="https://linkedin.com/in/naveen-kumar-7a4566223" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-cyan-400/50 hover:bg-slate-800/80 transition-all">
+            <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- GitHub -->
+          <a id="link-github" href="https://github.com/naveenkumar30838" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-indigo-400/50 hover:bg-slate-800/80 transition-all">
+            <svg class="w-4 h-4 text-slate-200" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <!-- LeetCode (wired to PORTFOLIO_CONFIG) -->
+          <a id="link-leetcode" href="https://leetcode.com/u/PLACEHOLDER" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-amber-400/50 hover:bg-slate-800/80 transition-all">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.284-1.46-.474-1.653a1.028 1.028 0 0 0-.985.27l-2.396 2.392a3.314 3.314 0 0 1-4.677.043l-4.277-4.193a3.314 3.314 0 0 1-.043-4.677l3.854-4.126 5.406-5.788a1.374 1.374 0 0 0-.048-1.94A1.374 1.374 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+            </svg>
+            <span>LeetCode</span>
+          </a>
+
+          <!-- GeeksforGeeks (Separate button, wired to PORTFOLIO_CONFIG) -->
+          <a id="link-gfg" href="https://www.geeksforgeeks.org/user/PLACEHOLDER" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-emerald-400/50 hover:bg-slate-800/80 transition-all">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+            </svg>
+            <span>GeeksforGeeks</span>
+          </a>
+
+          <!-- GFG Writer (Separate button specifically for Technical Content Writer profile) -->
+          <a id="link-gfg-writer" href="https://www.geeksforgeeks.org/user/PLACEHOLDER/contributions/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-emerald-400/50 hover:bg-slate-800/80 transition-all">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+            </svg>
+            <span>GFG Writer</span>
+          </a>
+
+          <!-- Email Mailto + One-Click Copy -->
+          <div class="inline-flex items-center rounded-xl bg-indigo-500/10 border border-indigo-500/30 overflow-hidden">
+            <a id="link-email" href="mailto:naveenkumar30838a@gmail.com" class="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-indigo-200 hover:text-white hover:bg-indigo-500/20 transition-all">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              <span>Email</span>
             </a>
-        </aside>
-    </aside>
-     <!-- Prefooter Section ( css at 596)  -->
-    <div class="pre-footer" id="prefooter">
-        <div class="pre-footer-in flex">
-            <div class="prefooter-content flex">
-                <div class="pre-ftr-box pointer flex">Manjeera</div>
-                <div class="pre-ftr-box pointer flex">Calculator</div>
-                <div class="pre-ftr-box pointer flex">Snake</div>
-            </div>
-            <div class="prefooter-content2 flex">
-                <li><a href="https://www.hackerrank.com/naveenkumar30838?hr_r=1">My HackerRank</a></li>
-                <li><a href="https://leetcode.com/naveenkumar30838/">My Leetcode</a></li>
-                <li><a href="https://auth.geeksforgeeks.org/user/naveenkumar30838">My GFG</a></li>
-            </div>
+            <button id="copy-email-btn" type="button" title="Copy email address" class="px-3 py-2.5 border-l border-indigo-500/30 text-xs font-mono text-indigo-300 hover:text-white hover:bg-indigo-500/25 transition-all">
+              Copy
+            </button>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. WORK EXPERIENCE SECTION
+    =================================================================== -->
+    <section id="experience" class="py-14 sm:py-16 reveal">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">Industry Experience</span>
+        <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Work Experience</h2>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Role 1: Woohl -->
+        <article class="dev-card rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-xl text-white">Frontend Developer Intern &mdash; <span class="text-cyan-400">Woohl</span></h3>
+              <p class="text-xs font-mono text-slate-400 mt-1">Remote</p>
+            </div>
+            <span class="self-start font-mono text-xs px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/25">
+              Dec 2025 &ndash; Feb 2026
+            </span>
+          </div>
+
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-indigo-400">
+            <li>Built and deployed 3 core e-commerce pages (Product Listing, Cart, and Search) using React.js and Next.js.</li>
+            <li>Integrated REST APIs for dynamic product data and cart functionality, handling loading and error states in the UI.</li>
+            <li>Worked across the stack with Node.js, Express, and MongoDB to ship responsive, mobile-friendly features in collaboration with the backend team.</li>
+          </ul>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">React.js</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Next.js</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Node.js</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Express</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">MongoDB</span>
+          </div>
+        </article>
+
+        <!-- Role 2: Outlier.ai -->
+        <article class="dev-card rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-xl text-white">ML Engineer (LLM Trainer) &mdash; <span class="text-cyan-400">Outlier.ai</span></h3>
+              <p class="text-xs font-mono text-slate-400 mt-1">Remote</p>
+            </div>
+            <span class="self-start font-mono text-xs px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+              Jun 2025 &ndash; Mar 2026
+            </span>
+          </div>
+
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-cyan-400">
+            <li>Trained and evaluated Large Language Models through RLHF, head-to-head multimodal output comparisons, and rubric-based quality scoring.</li>
+            <li>Engineered complex coding, reasoning, and technical prompts to uncover model failure modes and improve instruction-following and factual accuracy.</li>
+            <li>Curated high-precision human feedback datasets to refine LLM performance across Python, algorithms, and software engineering tasks.</li>
+          </ul>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">LLM Evaluation</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">RLHF</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Prompt Engineering</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Python</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">Multimodal AI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. PROJECTS SECTION
+    =================================================================== -->
+    <section id="projects" class="py-14 sm:py-16 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Featured Work</span>
+          <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Projects</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Production web platforms, spatiotemporal computer vision pipelines, and large-scale NLP systems.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Project 1: Soltic -->
+        <article class="dev-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] text-slate-400">May 2025 &ndash; Dec 2025</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                Live &bull; Real-Time Users
+              </span>
+            </div>
+
+            <h3 class="font-bold text-xl text-white">Soltic</h3>
+            <!-- One-liner directly under title -->
+            <p class="mt-1.5 text-sm font-medium text-indigo-300 leading-snug">
+              Full-stack AI travel companion with real-time LangGraph itinerary adaptation actively used by live travelers.
+            </p>
+
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Session-based authentication across 2 dashboards (past &amp; upcoming trips), OpenRouter conversational itinerary generator, chat-driven itinerary editor, and a real-time LangGraph agent guiding active trips.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">React.js</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Node.js</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Express.js</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">MySQL</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">MongoDB</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-cyan-500/20">LangGraph</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-indigo-500/20">OpenRouter</span>
+            </div>
+
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-800/90 text-xs font-mono">
+              <a id="link-soltic-live" href="https://soltic.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 hover:text-white transition-all">
+                <span>Live Demo &#8599;</span>
+              </a>
+              <a id="link-soltic-github" href="https://github.com/naveenkumar30838/Soltic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white transition-all">
+                <span>GitHub &#8599;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: CriDe -->
+        <article class="dev-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] text-slate-400">Jul 2026 &ndash; Oct 2026</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-slate-900 text-cyan-300 border border-cyan-500/25">
+                Computer Vision
+              </span>
+            </div>
+
+            <h3 class="font-bold text-xl text-white">CriDe &mdash; Video Crime Detection</h3>
+            <!-- One-liner directly under title -->
+            <p class="mt-1.5 text-sm font-medium text-indigo-300 leading-snug">
+              Two-stage spatiotemporal video anomaly detection pipeline using frozen VideoMAE backbones and masked temporal attention on UCF-Crime.
+            </p>
+
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              OpenCV 16-frame sliding-window preprocessing, dense VideoMAE-Huge extraction on AMD ROCm GPUs, video-level splitting with timestamp annotations eliminating leakage, and a 2-layer BiGRU with masked temporal attention achieving 95.5% validation accuracy and 0.955 macro-F1 (Abuse vs Normal).
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Python</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">PyTorch</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Hugging Face</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-cyan-500/20">VideoMAE</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">OpenCV</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">NumPy</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Scikit-learn</span>
+            </div>
+
+            <!-- GitHub ONLY (No Live Demo) -->
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-800/90 text-xs font-mono">
+              <a id="link-cride-github" href="https://github.com/naveenkumar30838/CriDe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500/40 hover:text-white transition-all">
+                <span>GitHub &#8599;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Emoc -->
+        <article class="dev-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] text-slate-400">Feb 2026 &ndash; Apr 2026</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-slate-900 text-indigo-300 border border-indigo-500/25">
+                NLP &amp; Audio AI
+              </span>
+            </div>
+
+            <h3 class="font-bold text-xl text-white">Emoc &mdash; Text &amp; Voice Emotion Detection</h3>
+            <!-- One-liner directly under title -->
+            <p class="mt-1.5 text-sm font-medium text-indigo-300 leading-snug">
+              Multi-architecture emotion recognition system trained on a 1M+ row curated corpus for text and voice inputs.
+            </p>
+
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Merged GoEmotions, Kaggle, and AI-labeled Reddit comments (1M+ rows), resolved an 80% neutral class imbalance via EDA &amp; deduplication, built a 75K-word NLP pipeline, and benchmarked CNN (99.91% accuracy), Bi-LSTM (99.87% accuracy/F1), and Transformer (99.81% accuracy/F1).
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Python</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-indigo-500/20">PyTorch</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">NumPy</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Scikit-learn</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Matplotlib</span>
+            </div>
+
+            <!-- GitHub ONLY (No Live Demo) -->
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-800/90 text-xs font-mono">
+              <a id="link-emoc-github" href="https://github.com/naveenkumar30838/Emoc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500/40 hover:text-white transition-all">
+                <span>GitHub &#8599;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. ACHIEVEMENTS & CERTIFICATIONS SECTION
+    =================================================================== -->
+    <section id="achievements" class="py-14 sm:py-16 reveal">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">Recognition &amp; Milestones</span>
+        <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Achievements &amp; Certifications</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-cyan-400 mb-1.5">Top 2% &bull; Silver Medal</div>
+          <h3 class="font-bold text-base text-white">NPTEL Software Testing</h3>
+          <p class="mt-1 text-xs text-slate-400">Ranked among the top 2% of candidates nationwide.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-indigo-400 mb-1.5">Top 5%</div>
+          <h3 class="font-bold text-base text-white">NPTEL Intro to Large Language Models</h3>
+          <p class="mt-1 text-xs text-slate-400">Top 5% national certification in LLM architectures &amp; training.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-emerald-400 mb-1.5">All India Rank 618</div>
+          <h3 class="font-bold text-base text-white">NIMCET 2024</h3>
+          <p class="mt-1 text-xs text-slate-400">Secured admission to MCA (AI &amp; IoT) at NIT Patna.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-amber-400 mb-1.5">400+ Problems Solved</div>
+          <h3 class="font-bold text-base text-white">DSA Mastery</h3>
+          <p class="mt-1 text-xs text-slate-400">Consistent problem-solving across LeetCode &amp; GeeksforGeeks.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-cyan-400 mb-1.5">Open Source Leadership</div>
+          <h3 class="font-bold text-base text-white">GSSOC</h3>
+          <p class="mt-1 text-xs text-slate-400">Mentor (2025) &amp; Open Source Contributor (2024).</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-emerald-400 mb-1.5">Technical Writing</div>
+          <h3 class="font-bold text-base text-white">GeeksforGeeks</h3>
+          <p class="mt-1 text-xs text-slate-400">Published Technical Content Writer covering CS &amp; dev topics.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5 sm:col-span-2 lg:col-span-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="font-mono text-xs text-indigo-400 mb-1">Entrepreneurship &amp; Product</div>
+              <h3 class="font-bold text-base text-white">IDE Bootcamp Edition 3 (Phase 2)</h3>
+            </div>
+            <span class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              Top 10 out of 50 Startup Ideas
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. TECHNICAL SKILLS SECTION
+    =================================================================== -->
+    <section id="skills" class="py-14 sm:py-16 reveal">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Tech Stack</span>
+        <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Technical Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Programming -->
+        <div class="dev-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-indigo-400 mb-3">Programming</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Python</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">JavaScript</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Java</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">C</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">SQL</span>
+          </div>
+        </div>
+
+        <!-- Full Stack -->
+        <div class="dev-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-3">Full Stack</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">React.js</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Next.js</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Node.js</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Express.js</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">REST APIs</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">HTML5</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">CSS3</span>
+          </div>
+        </div>
+
+        <!-- AI/ML & Computer Vision -->
+        <div class="dev-card rounded-2xl p-5 md:col-span-2">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-indigo-400 mb-3">AI/ML &amp; Computer Vision</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">PyTorch</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">VideoMAE</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">OpenCV</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">CNN</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">BiGRU</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Bi-LSTM</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Transformers</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">NLP</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">LangGraph</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Scikit-learn</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">NumPy</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Pandas</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Matplotlib</span>
+          </div>
+        </div>
+
+        <!-- Databases & Tools -->
+        <div class="dev-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-3">Databases &amp; Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">MySQL</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">MongoDB</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Git</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">GitHub</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Linux</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Vercel</span>
+          </div>
+        </div>
+
+        <!-- Core CS -->
+        <div class="dev-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-indigo-400 mb-3">Core CS</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Data Structures &amp; Algorithms</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">OOP</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">DBMS</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Operating Systems</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Computer Networks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. INTERACTIVE JOURNEY TIMELINE (2020 – PRESENT)
+            Password-Protected "Unfiltered Story" Mode
+    =================================================================== -->
+    <section id="journey" class="py-14 sm:py-16 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">Timeline &bull; 2020 &ndash; Present</span>
+          <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">My Journey</h2>
+        </div>
+
+        <!-- Unlock / Lock Unfiltered Story Button -->
+        <button id="story-toggle-btn" type="button" class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-cardBorder text-xs font-mono text-slate-300 hover:text-white hover:border-indigo-400/50 transition-all">
+          <span id="story-toggle-icon" aria-hidden="true">🔒</span>
+          <span id="story-toggle-label">Unlock Unfiltered Story</span>
+        </button>
+      </div>
+
+      <!-- Vertical Timeline -->
+      <div class="relative pl-6 sm:pl-8 border-l border-slate-800 space-y-6">
+
+        <!-- 1. 2020 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-indigo-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">2020</span>
+              <h3 class="font-bold text-lg text-white">JEE Preparation</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Built foundational discipline in mathematics and problem-solving.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Prepared for JEE without structured guidance; couldn't clear it, sparking the drive to build my own path.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 2021 – Jun 2022 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-cyan-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">2021 &ndash; Jun 2022</span>
+              <h3 class="font-bold text-lg text-white">B.Sc. at IGU Meerpur &amp; Content Creation</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Enrolled in B.Sc. at IGU Meerpur while exploring digital media and audience growth.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Built two YouTube channels&mdash;one reached 12K subscribers &amp; 2L+ views, another Shorts channel reached 2&ndash;3K subs &amp; 10&ndash;20M views&mdash;before losing both to copyright strikes in June 2022. Realized I needed to build something truly my own.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Oct 2022 – End 2023 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-indigo-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Oct 2022 &ndash; End 2023</span>
+              <h3 class="font-bold text-lg text-white">Web Dev, CSS Craft &amp; DSA</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Learned full frontend web development, UI animations, and core DSA.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Bought my laptop on Oct 15, 2022 to build a JEE guidance site, learned HTML/CSS/JS from Coding Shuttle (Anuj Bhaiya), fell in love with CSS animations, started DSA with Apna College in early 2023, and solved ~150 LeetCode problems by year-end.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Mar – Jun 2024 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-cyan-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Mar &ndash; Jun 2024</span>
+              <h3 class="font-bold text-lg text-white">NIMCET 2024 &amp; GFG Freelancing</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Secured AIR 618 in NIMCET 2024, started freelancing as a GFG Technical Content Writer, and earned admission to NIT Patna.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Discovered NIMCET in March while carrying 3 college backlogs (3rd, 4th, 5th sem) and freelancing on GFG; revised using old JEE notes through the most stressful Mar&ndash;Jun 6 sprint&mdash;cleared all backlogs and cracked NIT Patna.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Aug – Dec 2024 (MCA Sem 1) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-indigo-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Aug &ndash; Dec 2024 (MCA Sem 1)</span>
+              <h3 class="font-bold text-lg text-white">NIT Patna Debut</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Joined NIT Patna for MCA (AI &amp; IoT); topped the entire batch in Computer Networks with an 8.95 SGPA.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    First time living away from home&mdash;new city, new people, hostel life&mdash;and finished #1 in Computer Networks across the batch.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Jan – May 2025 (MCA Sem 2) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-cyan-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Jan &ndash; May 2025 (MCA Sem 2)</span>
+              <h3 class="font-bold text-lg text-white">Exploration &amp; Reset</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Strengthened core CS fundamentals and open-source contributions.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Took Sem 2 a bit too chill after the Sem 1 sprint; CGPA dipped to 8.65, giving me a timely reality check to lock back in.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Aug – Dec 2025 (MCA Sem 3) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-indigo-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Aug &ndash; Dec 2025 (MCA Sem 3)</span>
+              <h3 class="font-bold text-lg text-white">Backend, ML &amp; Industry Experience</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Focused on backend dev, Python, and ML; launched Soltic with real users, worked on LLM training at Outlier.ai, mentored at GSSOC 2025, and started my internship at Woohl in Dec 2025.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Locked back in hard&mdash;shipped Soltic end-to-end, scaled real-world dev skills, and broke into industry work at Outlier.ai and Woohl.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Jan – May 2026 (MCA Sem 4) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-cyan-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Jan &ndash; May 2026 (MCA Sem 4)</span>
+              <h3 class="font-bold text-lg text-white">Deep Learning &amp; Startup Pitch</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Mastered Deep Learning, built Emoc on 1M+ rows, wrapped up Woohl internship, and pitched our startup at IDE Bootcamp Edition 3 (Top 10 of 50 ideas).
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Deep-dived into PyTorch and NLP while balancing the 5-day IDE Bootcamp and real startup building.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Jun 2026 – Present (MCA Sem 5 & Beyond) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Jun 2026 &ndash; Present (MCA Sem 5 &amp; Beyond)</span>
+              <h3 class="font-bold text-lg text-white">Computer Vision, Scale &amp; Next Chapter</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Built CriDe (VideoMAE + BiGRU), earned Top 2% in NPTEL Software Testing &amp; Top 5% in Intro to LLM, scaling projects for real-time users, and open to Software, Full Stack &amp; AI/ML roles.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-cyan-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Reached the final round of Entnt (only 2 from our batch) before they froze hiring; helped friends prepare for campus placements; now focused on scaling real-user products, building my startup, and targeting impactful roles in Gurugram and beyond.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. EDUCATION SECTION
+    =================================================================== -->
+    <section id="education" class="py-14 sm:py-16 reveal">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Academic Background</span>
+        <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Education</h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- NIT Patna -->
+        <div class="dev-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-lg text-white">National Institute of Technology, Patna</h3>
+            <p class="text-sm text-slate-300 mt-0.5">Master of Computer Applications (MCA), AI &amp; IoT</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:text-right">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">2024 &ndash; 2027</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">CGPA: 8.9</span>
+          </div>
+        </div>
+
+        <!-- IGU Rewari -->
+        <div class="dev-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-lg text-white">Indira Gandhi University, Rewari</h3>
+            <p class="text-sm text-slate-300 mt-0.5">Bachelor of Science</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:text-right">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">2021 &ndash; 2024</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">62.7%</span>
+          </div>
+        </div>
+
+        <!-- Schooling -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="dev-card rounded-2xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-semibold text-sm sm:text-base text-white">Senior Secondary (CBSE)</h3>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">2019 &ndash; 2021</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">92.2%</span>
+          </div>
+
+          <div class="dev-card rounded-2xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-semibold text-sm sm:text-base text-white">Secondary (BSEH)</h3>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">2017 &ndash; 2019</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">92.4%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       9. COMPACT FOOTER + SUBTLE BOTTOM ARCHIVE BAR
+  ===================================================================== -->
+  <footer class="relative z-10 border-t border-slate-800/80 mt-10">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs font-mono text-slate-500">
+        &copy; 2026 Naveen Kumar &bull; Built for GitHub Pages
+      </p>
+      <a id="footer-email-link" href="mailto:naveenkumar30838a@gmail.com" class="text-xs font-mono text-slate-400 hover:text-cyan-400 transition-colors">
+        naveenkumar30838a@gmail.com
+      </a>
     </div>
-     <!-- here is a main footer -->
-     <footer class="footer" id="footer">
-        <!-- main outer div -->
-        <div class="ftrmaindiv">
-        <!-- top section of footer -->  
 
-                     <div class="ftrtopdiv">
-                         <!-- ftd means footer top div -->
-                
-                            <div class="ftd_innerdiv">
-                                <h4><span class="footer_headings" id="#connect">Navee's Portfolio </span> </h4>
-                                <p>
-                                    Thank you for visiting my personal portfolio website. Connect with me over socials.
-                                    <br>
-                                    Keep Rising 🚀. Connect with me over linkedin!
-                                </p>
-                                 
-                            </div>
-                            <div class="ftd_innerdiv">
-                                <h4><span class="footer_headings" id="#connect">Connect </span> </h4>
-                                 <ul>
-                                   <li><a target="_blank" href="https://github.com/Naveenkumar30838" class="footer_links"> <i class="fa-brands fa-github"></i> My Github</a></li>
-                                   <li><a target="_blank" href="https://www.linkedin.com/in/naveen-kumar-7a4566223/" class="footer_links"> <i class="fa-brands fa-linkedin"></i> My LinkedIn</a></li>
-                                   <li><a target="_blank" href="https://clubs.internshala.com/member/naveenkumar94/?source=header_desktop" class="footer_links"> <i class="fa-brands fa-telegram"></i> On InternShala</a></li>
-                                   <li><a href="mailto:naveenkumar30838a2gmail.com" class="footer_links"><i  class="fa-solid fa-envelope"></i> Mail</a></li>
-                                 </ul>
-                            </div>
-                            <div class="ftd_innerdiv">
-                                <h4><span class="footer_headings" id="#connect">Quick links </span> </h4>
-                                 <ul>
-                                   <li><a  href="#" class="footer_links"><i class="fa-solid fa-circle-chevron-right"></i> Home</a></li>
-                                   <li><a  href="#prefooter" class="footer_links"> <i class="fa-solid fa-circle-chevron-right"></i> projects</a></li>
-                                   <li><a  href="#" class="footer_links"> <i class="fa-solid fa-circle-chevron-right"></i> To Top</a></li>
-                                 </ul>
-                            </div>
-                           
-                           
-                             
-                             
-                            
-                     </div> 
-                         <!-- <footer top inner div ends hers!--  --> 
-        <!-- bottom section of footer -->
-              <div class="footer_bsection_div">
-     
-                         <div class="fbd_innerdiv" >
-                            <h3 class="fbd_id_h3">Share On</h3>
-                         </div>
-     
-                         <div class="fbd_innerdiv fbd_links">
-                                 <a href="HomeAnime/homeAnime.html" class="fshare_link"><img src="images/whatsapp.jpeg" alt="Share to whatsapp" class="fshare_link_img"></a>
-                                 <a href="HomeAnime/homeAnime.html" class="fshare_link"><img src="images/facebook_logo.png" alt="share to facebook" class="fshare_link_img"></a>
-                                 <a href="HomeAnime/homeAnime.html" class="fshare_link"><img src="images/instagramLogoe.jpg" alt="share to instagram" class="fshare_link_img"></a>
-                                 <a href="HomeAnime/homeAnime.html" class="fshare_link"><img src="images/twitternew.png" alt="Share to twitter" class="fshare_link_img"></a>
-                         </div>
-                         <div class="fbd_innerdiv">
-                             <p class="fcopyright_button">© Copyright @ Naveenkumar 25 March ,2023  & Last updated 30/07/2023</p>
-                        </div>
-                                           
-                        </div>
-                    </footer>
+    <!-- Subtle Full-Width Bottom Horizontal Bar Redirecting to Previous Portfolio (v1) -->
+    <div class="w-full border-t border-slate-800/70 bg-slate-950/70">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
+        <span class="text-xs text-slate-500">
+          Looking for my earlier CSS &amp; UI showcase?
+        </span>
+        <a id="link-old-portfolio" href="https://naveenkumar30838.github.io/Resume/v1/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs font-mono text-slate-300 hover:text-cyan-300 hover:border-cyan-500/40 transition-all">
+          <span>Visit Previous Portfolio (v1) &#8599;</span>
+        </a>
+      </div>
+    </div>
+  </footer>
 
+  <!-- =====================================================================
+       PASSWORD MODAL FOR "UNFILTERED STORY" MODE
+  ===================================================================== -->
+  <div id="passcode-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-card" class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="modal-title" class="font-bold text-lg text-white flex items-center gap-2">
+          <span>🔒</span>
+          <span>Unlock Unfiltered Story</span>
+        </h3>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
+      <p class="text-xs text-slate-400 leading-relaxed mb-4">
+        Enter the passcode to reveal the behind-the-scenes personal notes for each timeline milestone.
+      </p>
 
-                <!-- Footer has ended Here -->
-                <script src="script.js"></script>
-                <script src="https://kit.fontawesome.com/b842128030.js" crossorigin="anonymous"></script>
-                    
-                <!-- Here is the code for the pop up screen -->\
-                <!-- <div style="display: none;" class="lpc_final"></div>
-                <div class="late-project-container flex" id="lpc">
-                    <div class="late-project-content" id="lpcc">
-                        <a href="" ><button id="lpc-button">Click me >> </button></a>
-                    </div>
-                </div> -->
+      <form id="passcode-form" class="space-y-3">
+        <div>
+          <input id="passcode-input"
+                 type="password"
+                 autocomplete="off"
+                 placeholder="Enter passcode..."
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg border border-slate-700 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors" />
+          <p id="passcode-error" class="hidden mt-1.5 text-xs font-mono text-rose-400">
+            Incorrect passcode. Please try again.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="cancel-modal-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-colors">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-500 text-white hover:bg-indigo-400 transition-colors">
+            Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+  ===================================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-xs font-mono text-cyan-300 shadow-xl">
+      <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+      </svg>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CENTRALIZED CONFIGURATION & INTERACTIVITY
+  ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * PORTFOLIO_CONFIG — Update any placeholder URLs or passcode here
+     * =====================================================================
+     */
+    const PORTFOLIO_CONFIG = {
+      STORY_PASSCODE: 'nav2027',
+      EMAIL: 'naveenkumar30838a@gmail.com',
+      LINKEDIN_URL: 'https://linkedin.com/in/naveen-kumar-7a4566223',
+      GITHUB_URL: 'https://github.com/naveenkumar30838',
+      LEETCODE_URL: 'https://leetcode.com/u/PLACEHOLDER',
+      GFG_PROFILE_URL: 'https://www.geeksforgeeks.org/user/PLACEHOLDER',
+      GFG_WRITER_URL: 'https://www.geeksforgeeks.org/user/PLACEHOLDER/contributions/',
+      SOLTIC_LIVE_URL: 'https://soltic.vercel.app',
+      SOLTIC_GITHUB_URL: 'https://github.com/naveenkumar30838/Soltic',
+      CRIDE_GITHUB_URL: 'https://github.com/naveenkumar30838/CriDe',
+      EMOC_GITHUB_URL: 'https://github.com/naveenkumar30838/Emoc',
+      OLD_PORTFOLIO_URL: 'https://naveenkumar30838.github.io/Resume/v1/',
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------------------------------------------------------
+      // 1. Hydrate Links from PORTFOLIO_CONFIG
+      // -------------------------------------------------------------------
+      const linkMap = {
+        'link-linkedin': PORTFOLIO_CONFIG.LINKEDIN_URL,
+        'link-github': PORTFOLIO_CONFIG.GITHUB_URL,
+        'link-leetcode': PORTFOLIO_CONFIG.LEETCODE_URL,
+        'link-gfg': PORTFOLIO_CONFIG.GFG_PROFILE_URL,
+        'link-gfg-writer': PORTFOLIO_CONFIG.GFG_WRITER_URL,
+        'link-email': 'mailto:' + PORTFOLIO_CONFIG.EMAIL,
+        'footer-email-link': 'mailto:' + PORTFOLIO_CONFIG.EMAIL,
+        'link-soltic-live': PORTFOLIO_CONFIG.SOLTIC_LIVE_URL,
+        'link-soltic-github': PORTFOLIO_CONFIG.SOLTIC_GITHUB_URL,
+        'link-cride-github': PORTFOLIO_CONFIG.CRIDE_GITHUB_URL,
+        'link-emoc-github': PORTFOLIO_CONFIG.EMOC_GITHUB_URL,
+        'link-old-portfolio': PORTFOLIO_CONFIG.OLD_PORTFOLIO_URL,
+      };
+
+      Object.entries(linkMap).forEach(([id, url]) => {
+        const el = document.getElementById(id);
+        if (el && url) el.href = url;
+      });
+
+      // -------------------------------------------------------------------
+      // 2. Mobile Navigation Toggle
+      // -------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileNavLinks.forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 3. Scroll Reveal Animations
+      // -------------------------------------------------------------------
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      // -------------------------------------------------------------------
+      // 4. Toast Notification Helper
+      // -------------------------------------------------------------------
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = message;
+        toastEl.classList.remove('translate-y-4', 'opacity-0', 'pointer-events-none');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-4', 'opacity-0', 'pointer-events-none');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 2500);
+      }
+
+      // -------------------------------------------------------------------
+      // 5. Copy Email to Clipboard (iFrame-safe)
+      // -------------------------------------------------------------------
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = PORTFOLIO_CONFIG.EMAIL;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Copied: ' + PORTFOLIO_CONFIG.EMAIL);
+          } catch (err) {
+            showToast('Email: ' + PORTFOLIO_CONFIG.EMAIL);
+          }
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 6. Password-Protected "Unfiltered Story" Mode
+      // -------------------------------------------------------------------
+      const storyToggleBtn = document.getElementById('story-toggle-btn');
+      const storyToggleIcon = document.getElementById('story-toggle-icon');
+      const storyToggleLabel = document.getElementById('story-toggle-label');
+      const storyDrawers = document.querySelectorAll('.story-drawer');
+
+      const passcodeModal = document.getElementById('passcode-modal');
+      const modalCard = document.getElementById('modal-card');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const cancelModalBtn = document.getElementById('cancel-modal-btn');
+      const passcodeForm = document.getElementById('passcode-form');
+      const passcodeInput = document.getElementById('passcode-input');
+      const passcodeError = document.getElementById('passcode-error');
+
+      let isStoryUnlocked = false;
+
+      function openModal() {
+        passcodeModal.classList.remove('hidden');
+        passcodeModal.classList.add('flex');
+        passcodeInput.value = '';
+        passcodeError.classList.add('hidden');
+        setTimeout(() => passcodeInput.focus(), 60);
+      }
+
+      function closeModal() {
+        passcodeModal.classList.add('hidden');
+        passcodeModal.classList.remove('flex');
+      }
+
+      function setStoryState(unlocked) {
+        isStoryUnlocked = unlocked;
+        storyDrawers.forEach((drawer) => {
+          drawer.classList.toggle('open', unlocked);
+        });
+
+        if (unlocked) {
+          storyToggleIcon.textContent = '🔓';
+          storyToggleLabel.textContent = 'Lock Story';
+          storyToggleBtn.classList.add('border-amber-500/40', 'text-amber-300');
+          storyToggleBtn.classList.remove('border-cardBorder', 'text-slate-300');
+        } else {
+          storyToggleIcon.textContent = '🔒';
+          storyToggleLabel.textContent = 'Unlock Unfiltered Story';
+          storyToggleBtn.classList.remove('border-amber-500/40', 'text-amber-300');
+          storyToggleBtn.classList.add('border-cardBorder', 'text-slate-300');
+        }
+      }
+
+      storyToggleBtn.addEventListener('click', () => {
+        if (isStoryUnlocked) {
+          setStoryState(false);
+          showToast('Unfiltered story locked');
+        } else {
+          openModal();
+        }
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      cancelModalBtn.addEventListener('click', closeModal);
+
+      passcodeModal.addEventListener('click', (e) => {
+        if (e.target === passcodeModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !passcodeModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      passcodeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = passcodeInput.value.trim();
+
+        if (entered === PORTFOLIO_CONFIG.STORY_PASSCODE) {
+          closeModal();
+          setStoryState(true);
+          showToast('Unfiltered story unlocked');
+        } else {
+          passcodeError.classList.remove('hidden');
+          modalCard.classList.remove('animate-shake');
+          void modalCard.offsetWidth;
+          modalCard.classList.add('animate-shake');
+          passcodeInput.select();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
-
